@@ -16,3 +16,20 @@ def frequency_table(df):
         justify='center'
     )
     return table_html
+
+
+def vehicles_above_price(df):
+    above_5000 = df[df['selling_price'] > 5000]
+    table_html = above_5000.to_html(
+        classes="table table-bordered table-striped table-sm",
+        index=False
+    )
+    return table_html
+
+
+def vehicles_by_manufacturer_transmission(df):
+    result = df.groupby(['manufacturer', 'transmission','fuel_type','body_type'])['selling_price'].sum()
+    table_html = result.to_frame('Total Selling Price').to_html(
+        classes="table table-bordered table-striped table-sm"
+    )
+    return table_html
